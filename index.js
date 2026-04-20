@@ -18,7 +18,22 @@ const app = express();
 // Security middleware
 app.use(helmet());
 app.use(cors({
-  origin: process.env.CLIENT_URL || 'http://localhost:3000',
+  origin: function (origin, callback) {
+    // Allow requests with or without trailing slash
+    const allowedOrigins = [
+      process.env.CLIENT_URL,
+      process.env.CLIENT_URL?.replace(/\/$/, ''), // Remove trailing slash
+      process.env.CLIENT_URL?.endsWith('/') ? process.env.CLIENT_URL.slice(0, -1) : process.env.CLIENT_URL + '/', // Add/remove slash
+      'http://localhost:3000',
+      'http://localhost:3001'
+    ].filter(Boolean);
+
+    if (!origin || allowedOrigins.includes(origin)) {
+      callback(null, true);
+    } else {
+      callback(new Error('Not allowed by CORS'));
+    }
+  },
   credentials: true
 }));
 
