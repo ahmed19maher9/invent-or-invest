@@ -30,7 +30,7 @@ const CommitmentLetters = () => {
   const fetchCommitmentLetters = useCallback(async () => {
     try {
       setIsLoading(true);
-      const response = await api.get('/users/my-commitment-letters');
+      const response = await api.get('/api/users/my-commitment-letters');
       setLetters(response.data);
       setRetryCount(0); // Reset retry count on success
     } catch (error) {
@@ -153,7 +153,7 @@ const CommitmentLetters = () => {
   const acceptLetter = async (letterId) => {
     try {
       setSubmittingLetters(prev => new Set(prev).add(letterId));
-      await api.put(`/commitment-letters/${letterId}/accept`);
+      await api.put(`/api/commitment-letters/${letterId}/accept`);
       
       // Update the letter in local state
       setLetters(prev => prev.map(letter => 
@@ -177,7 +177,7 @@ const CommitmentLetters = () => {
   const completeDeliverable = async (letterId, deliverableId) => {
     try {
       setSubmittingLetters(prev => new Set(prev).add(letterId));
-      await api.put(`/commitment-letters/${letterId}/deliverables/${deliverableId}/complete`);
+      await api.put(`/api/commitment-letters/${letterId}/deliverables/${deliverableId}/complete`);
       
       // Update the letter in local state
       setLetters(prev => prev.map(letter => {
@@ -214,7 +214,7 @@ const CommitmentLetters = () => {
   const reportBreach = async (letterId) => {
     try {
       setIsSubmittingBreach(true);
-      await api.post(`/commitment-letters/${letterId}/breach`, breachForm);
+      await api.post(`/api/commitment-letters/${letterId}/breach`, breachForm);
       
       // Update the letter in local state
       setLetters(prev => prev.map(letter => 

@@ -98,7 +98,7 @@ export const AuthProvider = ({ children }) => {
     if (state.isAuthenticated && state.user && state.user.verificationStatus === 'pending' && !state.user.isVerified) {
       const interval = setInterval(async () => {
         try {
-          const response = await api.get('/auth/me');
+          const response = await api.get('/api/auth/me');
           const updatedUser = response.data.user;
           
           // Only update if verification status changed
@@ -159,7 +159,7 @@ export const AuthProvider = ({ children }) => {
       const token = localStorage.getItem('token');
       if (token) {
         try {
-          const response = await api.get('/auth/me');
+          const response = await api.get('/api/auth/me');
           dispatch({
             type: AUTH_ACTIONS.USER_LOADED,
             payload: response.data.user,
@@ -189,7 +189,7 @@ export const AuthProvider = ({ children }) => {
     try {
       dispatch({ type: AUTH_ACTIONS.LOGIN_START });
       
-      const response = await api.post('/auth/login', { email, password });
+      const response = await api.post('/api/auth/login', { email, password });
       
       dispatch({
         type: AUTH_ACTIONS.LOGIN_SUCCESS,
@@ -217,7 +217,7 @@ export const AuthProvider = ({ children }) => {
       // Extract face descriptor using face-api.js
       const descriptor = await faceApiService.imageToDescriptor(imageElement);
       
-      const response = await api.post('/auth/face-login', { email, faceData: descriptor });
+      const response = await api.post('/api/auth/face-login', { email, faceData: descriptor });
       
       dispatch({
         type: AUTH_ACTIONS.LOGIN_SUCCESS,
@@ -242,7 +242,7 @@ export const AuthProvider = ({ children }) => {
     try {
       dispatch({ type: AUTH_ACTIONS.LOGIN_START });
       
-      const response = await api.post('/auth/register', userData);
+      const response = await api.post('/api/auth/register', userData);
       
       dispatch({
         type: AUTH_ACTIONS.REGISTER_SUCCESS,
@@ -271,7 +271,7 @@ export const AuthProvider = ({ children }) => {
   // Update user profile
   const updateUser = async (userData) => {
     try {
-      const response = await api.put('/users/profile', userData);
+      const response = await api.put('/api/users/profile', userData);
       
       dispatch({
         type: AUTH_ACTIONS.UPDATE_USER,
@@ -294,7 +294,7 @@ export const AuthProvider = ({ children }) => {
       const descriptor = await faceApiService.imageToDescriptor(imageElement);
       
       // Send descriptor to server
-      await api.post('/auth/setup-face-recognition', { faceData: descriptor });
+      await api.post('/api/auth/setup-face-recognition', { faceData: descriptor });
       toast.success('Face recognition setup successful!');
     } catch (error) {
       const errorMessage = error.response?.data?.message || 'Face recognition setup failed';
@@ -306,7 +306,7 @@ export const AuthProvider = ({ children }) => {
   // Verify identity
   const verifyIdentity = async (identityData) => {
     try {
-      const response = await api.post('/auth/verify-identity', identityData);
+      const response = await api.post('/api/auth/verify-identity', identityData);
       
       dispatch({
         type: AUTH_ACTIONS.UPDATE_USER,
@@ -325,7 +325,7 @@ export const AuthProvider = ({ children }) => {
   // Forgot password
   const forgotPassword = async (email) => {
     try {
-      await api.post('/auth/forgot-password', { email });
+      await api.post('/api/auth/forgot-password', { email });
       toast.success('Password reset email sent!');
     } catch (error) {
       const errorMessage = error.response?.data?.message || 'Failed to send reset email';
@@ -337,7 +337,7 @@ export const AuthProvider = ({ children }) => {
   // Reset password
   const resetPassword = async (token, password) => {
     try {
-      await api.post('/auth/reset-password', { token, password });
+      await api.post('/api/auth/reset-password', { token, password });
       toast.success('Password reset successful!');
     } catch (error) {
       const errorMessage = error.response?.data?.message || 'Password reset failed';
@@ -349,7 +349,7 @@ export const AuthProvider = ({ children }) => {
   // Toggle project in watchlist
   const toggleWatchlist = async (projectId) => {
     try {
-      const response = await api.post(`/users/watchlist/${projectId}`);
+      const response = await api.post(`/api/users/watchlist/${projectId}`);
       
       dispatch({
         type: AUTH_ACTIONS.UPDATE_USER,
@@ -373,7 +373,7 @@ export const AuthProvider = ({ children }) => {
   // Refresh user data from server
   const refreshUser = async () => {
     try {
-      const response = await api.get('/auth/me');
+      const response = await api.get('/api/auth/me');
       dispatch({
         type: AUTH_ACTIONS.UPDATE_USER,
         payload: response.data.user,

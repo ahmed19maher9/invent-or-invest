@@ -45,15 +45,15 @@ const Dashboard = () => {
     setIsLoading(true);
     try {
       // Fetch user's projects
-      const projectsResponse = await api.get('/users/my-projects');
+      const projectsResponse = await api.get('/api/users/my-projects');
       const userProjects = projectsResponse.data;
 
       // Fetch user's applications
-      const applicationsResponse = await api.get('/users/my-applications');
+      const applicationsResponse = await api.get('/api/users/my-applications');
       const userApplications = applicationsResponse.data;
 
       // Fetch commitment letters
-      const commitmentsResponse = await api.get('/users/my-commitment-letters');
+      const commitmentsResponse = await api.get('/api/users/my-commitment-letters');
       const userCommitments = commitmentsResponse.data;
 
       // Calculate stats

@@ -26,7 +26,7 @@ const Register = () => {
 
   const fetchRoles = async () => {
     try {
-      const response = await api.get('/users/roles');
+      const response = await api.get('/api/users/roles');
       setRoles(response.data);
     } catch (error) {
       console.error('Failed to fetch roles:', error);

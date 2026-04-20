@@ -62,7 +62,7 @@ const Profile = () => {
       
       setIsProfileLoading(true);
       try {
-        const response = await api.get(`/users/${userId}`);
+        const response = await api.get(`/api/users/${userId}`);
         if (response.data) {
           setProfileUser(response.data);
         }
@@ -100,19 +100,19 @@ const Profile = () => {
       setIsLoading(true);
       try {
         // Fetch user's projects
-        const projectsResponse = await api.get('/users/my-projects');
+        const projectsResponse = await api.get('/api/users/my-projects');
         setProjects(projectsResponse.data);
 
         // Fetch user's applications
-        const applicationsResponse = await api.get('/users/my-applications');
+        const applicationsResponse = await api.get('/api/users/my-applications');
         setApplications(applicationsResponse.data);
 
         // Fetch commitment letters
-        const lettersResponse = await api.get('/users/my-commitment-letters');
+        const lettersResponse = await api.get('/api/users/my-commitment-letters');
         setCommitmentLetters(lettersResponse.data);
 
         // Fetch reputation data
-        const reputationResponse = await api.get(`/reputation/user/${user._id}`);
+        const reputationResponse = await api.get(`/api/reputation/user/${user._id}`);
         setReputationData(reputationResponse.data);
       } catch (error) {
         console.error('Failed to fetch user data:', error);

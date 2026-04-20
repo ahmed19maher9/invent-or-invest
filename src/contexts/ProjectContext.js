@@ -391,7 +391,7 @@ export const ProjectProvider = ({ children }) => {
       dispatch({ type: PROJECT_ACTIONS.SET_LOADING, payload: true });
       
       const queryParams = new URLSearchParams(filters).toString();
-      const response = await api.get(`/projects?${queryParams}`);
+      const response = await api.get(`/api/projects?${queryParams}`);
       
       dispatch({
         type: PROJECT_ACTIONS.SET_PROJECTS,
@@ -412,7 +412,7 @@ export const ProjectProvider = ({ children }) => {
     try {
       dispatch({ type: PROJECT_ACTIONS.SET_LOADING, payload: true });
       
-      const response = await api.get(`/projects/${projectId}`);
+      const response = await api.get(`/api/projects/${projectId}`);
       
       dispatch({
         type: PROJECT_ACTIONS.SET_CURRENT_PROJECT,
@@ -433,7 +433,7 @@ export const ProjectProvider = ({ children }) => {
     try {
       dispatch({ type: PROJECT_ACTIONS.SET_LOADING, payload: true });
       
-      const response = await api.post('/projects', projectData);
+      const response = await api.post('/api/projects', projectData);
       
       dispatch({
         type: PROJECT_ACTIONS.ADD_PROJECT,
@@ -455,7 +455,7 @@ export const ProjectProvider = ({ children }) => {
     try {
       dispatch({ type: PROJECT_ACTIONS.SET_LOADING, payload: true });
 
-      const response = await api.put(`/projects/${projectId}`, projectData);
+      const response = await api.put(`/api/projects/${projectId}`, projectData);
       
       dispatch({
         type: PROJECT_ACTIONS.UPDATE_PROJECT,
@@ -477,7 +477,7 @@ export const ProjectProvider = ({ children }) => {
     try {
       dispatch({ type: PROJECT_ACTIONS.SET_LOADING, payload: true });
       
-      await api.delete(`/projects/${projectId}`);
+      await api.delete(`/api/projects/${projectId}`);
       
       dispatch({
         type: PROJECT_ACTIONS.DELETE_PROJECT,
@@ -496,7 +496,7 @@ export const ProjectProvider = ({ children }) => {
   // Apply to project
   const applyToProject = async (projectId, applicationData) => {
     try {
-      const response = await api.post(`/projects/${projectId}/apply`, applicationData);
+      const response = await api.post(`/api/projects/${projectId}/apply`, applicationData);
       
       dispatch({
         type: PROJECT_ACTIONS.SET_CURRENT_PROJECT,
@@ -515,7 +515,7 @@ export const ProjectProvider = ({ children }) => {
   // Withdraw application
   const withdrawApplication = async (projectId, roleIndex) => {
     try {
-      const response = await api.post(`/projects/${projectId}/withdraw-application`, { roleIndex });
+      const response = await api.post(`/api/projects/${projectId}/withdraw-application`, { roleIndex });
       
       dispatch({
         type: PROJECT_ACTIONS.SET_CURRENT_PROJECT,
@@ -542,7 +542,7 @@ export const ProjectProvider = ({ children }) => {
         return;
       }
 
-      const response = await api.post(`/projects/${projectId}/accept-application`, applicationData);
+      const response = await api.post(`/api/projects/${projectId}/accept-application`, applicationData);
       
       dispatch({
         type: PROJECT_ACTIONS.SET_CURRENT_PROJECT,
@@ -560,7 +560,7 @@ export const ProjectProvider = ({ children }) => {
   // Add project update
   const addProjectUpdate = async (projectId, updateData) => {
     try {
-      const response = await api.post(`/projects/${projectId}/updates`, updateData);
+      const response = await api.post(`/api/projects/${projectId}/updates`, updateData);
       
       dispatch({
         type: PROJECT_ACTIONS.ADD_PROJECT_UPDATE,
@@ -579,7 +579,7 @@ export const ProjectProvider = ({ children }) => {
   // Submit "Done Work" (Deliverables) linked to milestones
   const submitProjectWork = async (projectId, workData) => {
     try {
-      const response = await api.post(`/projects/${projectId}/work`, workData);
+      const response = await api.post(`/api/projects/${projectId}/work`, workData);
       
       dispatch({
         type: PROJECT_ACTIONS.SUBMIT_WORK,
@@ -598,7 +598,7 @@ export const ProjectProvider = ({ children }) => {
   // Update project milestone status
   const updateMilestoneStatus = async (projectId, milestoneId, status) => {
     try {
-      const response = await api.patch(`/projects/${projectId}/milestones/${milestoneId}`, { status });
+      const response = await api.patch(`/api/projects/${projectId}/milestones/${milestoneId}`, { status });
       
       dispatch({
         type: PROJECT_ACTIONS.UPDATE_MILESTONE,

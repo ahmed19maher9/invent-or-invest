@@ -19,7 +19,7 @@ const RatingComponent = ({ projectId, ratings = [], userRating, averageRating, t
 
     setIsSubmitting(true);
     try {
-      const response = await api.post(`/projects/${projectId}/rate`, {
+      const response = await api.post(`/api/projects/${projectId}/rate`, {
         rating,
         review: review.trim()
       });

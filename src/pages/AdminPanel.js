@@ -56,7 +56,7 @@ const UserManagement = ({ api }) => {
         limit: pagination.limit,
         ...filters
       });
-      const response = await api.get(`/admin/users?${params}`);
+      const response = await api.get(`/api/admin/users?${params}`);
       setUsers(response.data.users);
       setPagination(response.data.pagination);
     } catch (error) {
@@ -68,7 +68,7 @@ const UserManagement = ({ api }) => {
 
   const handleBanUser = async (userId, isBanned, reason) => {
     try {
-      await api.put(`/admin/users/${userId}/ban`, { isBanned, reason });
+      await api.put(`/api/admin/users/${userId}/ban`, { isBanned, reason });
       fetchUsers();
       setShowBanModal(false);
       setSelectedUser(null);
@@ -79,7 +79,7 @@ const UserManagement = ({ api }) => {
 
   const handleVerifyUser = async (userId, isVerified, verificationStatus) => {
     try {
-      await api.put(`/admin/users/${userId}/verify`, { isVerified, verificationStatus });
+      await api.put(`/api/admin/users/${userId}/verify`, { isVerified, verificationStatus });
       fetchUsers();
       setShowVerifyModal(false);
       setSelectedUser(null);
@@ -497,7 +497,7 @@ const ProjectOversight = ({ api }) => {
         limit: pagination.limit,
         ...filters
       });
-      const response = await api.get(`/admin/projects?${params}`);
+      const response = await api.get(`/api/admin/projects?${params}`);
       setProjects(response.data.projects);
       setPagination(response.data.pagination);
     } catch (error) {
@@ -827,7 +827,7 @@ const BreachMonitoring = ({ api }) => {
   const fetchBreaches = async () => {
     try {
       setLoading(true);
-      const response = await api.get('/admin/breaches');
+      const response = await api.get('/api/admin/breaches');
       setBreaches(response.data.breaches);
     } catch (error) {
       console.error('Failed to fetch breaches:', error);
@@ -838,7 +838,7 @@ const BreachMonitoring = ({ api }) => {
 
   const handleResolveBreach = async () => {
     try {
-      await api.put(`/admin/breaches/${selectedBreach._id}/resolve`, {
+      await api.put(`/api/admin/breaches/${selectedBreach._id}/resolve`, {
         resolution,
         notes
       });
@@ -1084,7 +1084,7 @@ const InvestmentTracking = ({ api }) => {
     try {
       setLoading(true);
       const params = new URLSearchParams(filters);
-      const response = await api.get(`/admin/investments?${params}`);
+      const response = await api.get(`/api/admin/investments?${params}`);
       setInvestments(response.data.investments);
       setStats(response.data.stats);
     } catch (error) {
@@ -1340,7 +1340,7 @@ const CommitmentLettersAdmin = ({ api }) => {
         limit: pagination.limit,
         ...filters
       });
-      const response = await api.get(`/admin/commitment-letters?${params}`);
+      const response = await api.get(`/api/admin/commitment-letters?${params}`);
       setLetters(response.data.letters);
       setPagination(response.data.pagination);
     } catch (error) {
@@ -1654,7 +1654,7 @@ const SystemSettings = ({ api }) => {
   const fetchSettings = async () => {
     try {
       setLoading(true);
-      const response = await api.get('/admin/settings');
+      const response = await api.get('/api/admin/settings');
       setSettings(response.data);
     } catch (error) {
       console.error('Failed to fetch settings:', error);
@@ -1666,7 +1666,7 @@ const SystemSettings = ({ api }) => {
   const handleSaveSettings = async () => {
     try {
       setSaving(true);
-      await api.put('/admin/settings', settings);
+      await api.put('/api/admin/settings', settings);
       alert('Settings saved successfully!');
     } catch (error) {
       console.error('Failed to save settings:', error);
@@ -1912,7 +1912,7 @@ const AuditLog = ({ api }) => {
         ...filters
       });
       
-      const response = await api.get(`/admin/audit-log?${params}`);
+      const response = await api.get(`/api/admin/audit-log?${params}`);
       
       setLogs(response.data.logs || []);
       setPagination(response.data.pagination || { page: 1, limit: 20, total: 0, pages: 0 });
@@ -2117,7 +2117,7 @@ const ContractManagement = ({ api }) => {
         limit: pagination.limit,
         ...filters
       });
-      const response = await api.get(`/admin/contracts?${params}`);
+      const response = await api.get(`/api/admin/contracts?${params}`);
       setContracts(response.data.contracts);
       setPagination(response.data.pagination);
     } catch (error) {
@@ -2447,7 +2447,7 @@ const AdminProjectCreation = ({ api }) => {
 
   const fetchUsers = async () => {
     try {
-      const response = await api.get('/admin/users?limit=100');
+      const response = await api.get('/api/admin/users?limit=100');
       setUsers(response.data.users || []);
     } catch (error) {
       console.error('Failed to fetch users:', error);
@@ -2490,7 +2490,7 @@ const AdminProjectCreation = ({ api }) => {
     setLoading(true);
 
     try {
-      await api.post('/projects/admin/create', formData);
+      await api.post('/api/projects/admin/create', formData);
       alert('Project created successfully!');
       setFormData({
         title: '',
@@ -2726,7 +2726,7 @@ const AdminPanel = () => {
     const fetchDashboardData = async () => {
       try {
         setLoading(true);
-        const response = await api.get('/admin/dashboard');
+        const response = await api.get('/api/admin/dashboard');
         setDashboardData(response.data);
       } catch (error) {
         console.error('Failed to fetch dashboard data:', error);
