@@ -33,7 +33,7 @@ const Layout = ({ children }) => {
     { name: 'Create Project', href: '/create-project', icon: PlusCircleIcon, current: location.pathname === '/create-project' },
     { name: 'Profile', href: '/profile', icon: UserIcon, current: location.pathname === '/profile' },
     { name: 'Commitment Letters', href: '/commitment-letters', icon: DocumentTextIcon, current: location.pathname === '/commitment-letters' },
-    ...(user?.email === 'admin@admin.com' ? [{ name: 'Admin Panel', href: '/admin', icon: ShieldCheckIcon, current: location.pathname === '/admin' }] : []),
+    ...(user?.role === 'Admin' ? [{ name: 'Admin Panel', href: '/admin', icon: ShieldCheckIcon, current: location.pathname === '/admin' }] : []),
   ];
 
   const handleSearch = (e) => {
