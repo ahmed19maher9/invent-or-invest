@@ -1,9 +1,37 @@
-import * as faceapi from 'face-api.js/dist/face-api.js';
+const FACE_API_SCRIPT_URL = 'https://cdn.jsdelivr.net/npm/face-api.js/dist/face-api.min.js';
 
 class FaceApiService {
   constructor() {
     this.modelsLoaded = false;
     this.loadingPromise = null;
+    this.scriptLoadingPromise = null;
+  }
+
+  loadFaceApiScript() {
+    if (window.faceapi) {
+      return Promise.resolve();
+    }
+
+    if (this.scriptLoadingPromise) {
+      return this.scriptLoadingPromise;
+    }
+
+    this.scriptLoadingPromise = new Promise((resolve, reject) => {
+      const script = document.createElement('script');
+      script.src = FACE_API_SCRIPT_URL;
+      script.async = true;
+      script.onload = () => {
+        if (window.faceapi) {
+          resolve();
+        } else {
+          reject(new Error('face-api.js loaded but window.faceapi is not available'));
+        }
+      };
+      script.onerror = () => reject(new Error('Failed to load face-api.js script'));
+      document.body.appendChild(script);
+    });
+
+    return this.scriptLoadingPromise;
   }
 
   // Load required face-api.js models
@@ -18,12 +46,14 @@ class FaceApiService {
 
     this.loadingPromise = (async () => {
       try {
+        await this.loadFaceApiScript();
+
+        const faceapi = window.faceapi;
         const MODEL_URL = '/models'; // Path to face-api.js models
         
         console.log('Loading face-api.js models from local:', MODEL_URL);
         
-        // Check if face-api is available
-        if (typeof faceapi === 'undefined') {
+        if (!faceapi) {
           throw new Error('face-api.js library not loaded');
         }
         
@@ -70,6 +100,11 @@ class FaceApiService {
     try {
       await this.loadModels();
 
+      const faceapi = window.faceapi;
+      if (!faceapi) {
+        throw new Error('face-api.js library not loaded');
+      }
+
       const detection = await faceapi
         .detectSingleFace(mediaElement, new faceapi.TinyFaceDetectorOptions())
         .withFaceLandmarks()
@@ -92,6 +127,11 @@ class FaceApiService {
 
   // Compare two face descriptors
   compareDescriptors(descriptor1, descriptor2, threshold = 0.6) {
+    const faceapi = window.faceapi;
+    if (!faceapi) {
+      throw new Error('face-api.js library not loaded');
+    }
+
     const distance = faceapi.euclideanDistance(
       new Float32Array(descriptor1),
       new Float32Array(descriptor2)
@@ -131,6 +171,11 @@ class FaceApiService {
   async detectAllFaces(mediaElement) {
     try {
       await this.loadModels();
+
+      const faceapi = window.faceapi;
+      if (!faceapi) {
+        throw new Error('face-api.js library not loaded');
+      }
 
       const detections = await faceapi
         .detectAllFaces(mediaElement, new faceapi.TinyFaceDetectorOptions())
