@@ -2714,9 +2714,9 @@ const AdminPanel = () => {
   const [dashboardData, setDashboardData] = useState(null);
   const [loading, setLoading] = useState(true);
 
-  // Check if user is admin
+  // Check if user is admin (best practice: use role)
   useEffect(() => {
-    if (!user || user.email !== 'admin@admin.com') {
+    if (!user || user.role !== 'Admin') {
       navigate('/dashboard');
     }
   }, [user, navigate]);
