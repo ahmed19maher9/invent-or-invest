@@ -11,7 +11,7 @@ const sampleUsers = [
     lastName: 'Anderson',
     email: 'john.anderson@techcorp.com',
     password: '123456',
-    role: 'CEO',
+    role: 'Admin', // Changed from 'CEO' to 'Admin'
     bio: 'Experienced technology executive with 15+ years in startup leadership and venture capital.',
     skills: ['Leadership', 'Strategic Planning', 'Fundraising', 'Product Management'],
     experience: { years: 15, level: 'Executive' },
